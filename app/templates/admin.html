@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="mb-4">Admin Dashboard</h1>
+
+<div class="row">
+    <div class="col-md-3">
+        <div class="list-group">
+            <a href="#" class="list-group-item list-group-item-action active" aria-current="true">
+                Dashboard
+            </a>
+            <a href="{{ url_for('main.admin_projects') }}" class="list-group-item list-group-item-action">Manage
+                Projects</a>
+            <a href="{{ url_for('main.admin_messages') }}" class="list-group-item list-group-item-action">View
+                Messages</a>
+            <a href="{{ url_for('main.logout') }}" class="list-group-item list-group-item-action">Logout</a>
+        </div>
+    </div>
+    <div class="col-md-9">
+        <div class="card mb-4">
+            <div class="card-header">
+                System Status
+            </div>
+            <div class="card-body">
+                <p>Welcome, {{ current_user.username }}!</p>
+                <a href="{{ url_for('main.index') }}" class="btn btn-primary">View Site</a>
+            </div>
+        </div>
+
+        <!-- Placeholder for recent activity or stats -->
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card text-white bg-primary mb-3">
+                    <div class="card-header">Projects</div>
+                    <div class="card-body">
+                        <h5 class="card-title">Total Projects</h5>
+                        <p class="card-text">Manage your portfolio items.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card text-white bg-success mb-3">
+                    <div class="card-header">Messages</div>
+                    <div class="card-body">
+                        <h5 class="card-title">New Messages</h5>
+                        <p class="card-text">View contact form submissions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

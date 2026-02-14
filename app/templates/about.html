@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <h1 class="mb-4">About Me</h1>
+        <p class="lead">I'm Navin Ayer, a Full-Stack Developer based in [Location].</p>
+
+        <p>I have experience in building web applications using Python, Flask, HTML, CSS, and JavaScript. I enjoy
+            working on both the backend logic and the frontend user experience.</p>
+
+        <h3 class="mt-5">Skills</h3>
+        <div class="row mt-3">
+            <div class="col-md-6">
+                <h5>Backend</h5>
+                <ul>
+                    <li>Python</li>
+                    <li>Flask</li>
+                    <li>SQLAlchemy</li>
+                    <li>REST APIs</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <h5>Frontend</h5>
+                <ul>
+                    <li>HTML5 & CSS3</li>
+                    <li>JavaScript</li>
+                    <li>Bootstrap 5</li>
+                    <li>Jinja2</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3 class="mt-5">Experience</h3>
+        <!-- Add experience details here -->
+        <p>Coming soon...</p>
+
+        <div class="text-center mt-5">
+            <a href="{{ url_for('main.contact') }}" class="btn btn-primary">Get In Touch</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

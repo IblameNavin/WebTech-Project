@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="mb-4 text-center">My Projects</h1>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for project in projects %}
+    <div class="col">
+        <div class="card h-100 project-card">
+            <img src="{{ project.image_url }}" class="card-img-top" alt="{{ project.title }}">
+            <div class="card-body">
+                <h5 class="card-title">{{ project.title }}</h5>
+                <h6 class="card-subtitle mb-2 text-muted">{{ project.technology }}</h6>
+                <p class="card-text">{{ project.description|truncate(100) }}</p>
+            </div>
+            <div class="card-footer bg-transparent border-top-0">
+                <a href="{{ project.link_url }}" class="btn btn-primary w-100" target="_blank">View Project</a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <p class="text-center">No projects to display yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}
