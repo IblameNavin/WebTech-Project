@@ -1,25 +1,41 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h1 class="mb-4 text-center">My Projects</h1>
+<div class="text-center mb-5 animate-up">
+    <h1 class="hero-title" style="font-size: 3rem;">My Projects</h1>
+    <p class="text-secondary lead">A showcase of my latest work and experiments.</p>
+</div>
 
-<div class="row row-cols-1 row-cols-md-3 g-4">
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 animate-up delay-100">
     {% for project in projects %}
     <div class="col">
-        <div class="card h-100 project-card">
-            <img src="{{ project.image_url }}" class="card-img-top" alt="{{ project.title }}">
-            <div class="card-body">
-                <h5 class="card-title">{{ project.title }}</h5>
-                <h6 class="card-subtitle mb-2 text-muted">{{ project.technology }}</h6>
-                <p class="card-text">{{ project.description|truncate(100) }}</p>
+        <div class="card h-100 project-card border-0">
+            <div class="overflow-hidden position-relative" style="height: 200px;">
+                <img src="{{ project.image_url }}" class="card-img-top w-100 h-100 object-fit-cover"
+                    alt="{{ project.title }}">
+                <div class="position-absolute top-0 end-0 m-3">
+                    <a href="{{ project.link_url }}" target="_blank"
+                        class="btn btn-sm btn-light rounded-circle shadow-sm" title="View Project"><i
+                            class="fas fa-external-link-alt"></i></a>
+                </div>
             </div>
-            <div class="card-footer bg-transparent border-top-0">
-                <a href="{{ project.link_url }}" class="btn btn-primary w-100" target="_blank">View Project</a>
+            <div class="card-body p-4 d-flex flex-column">
+                <h5 class="card-title">{{ project.title }}</h5>
+                <div class="mb-3">
+                    {% for tech in project.technology.split(',') %}
+                    <span class="badge-tech">{{ tech.strip() }}</span>
+                    {% endfor %}
+                </div>
+                <p class="card-text text-secondary small flex-grow-1">{{ project.description|truncate(120) }}</p>
+                <a href="{{ project.link_url }}" class="btn btn-outline-light btn-sm mt-3 align-self-start"
+                    target="_blank">View Details</a>
             </div>
         </div>
     </div>
     {% else %}
-    <p class="text-center">No projects to display yet.</p>
+    <div class="col-12 text-center py-5">
+        <h3 class="text-secondary">No projects to display yet.</h3>
+    </div>
     {% endfor %}
 </div>
 {% endblock %}

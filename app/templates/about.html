@@ -1,42 +1,56 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="row">
-    <div class="col-lg-8 mx-auto">
-        <h1 class="mb-4">About Me</h1>
-        <p class="lead">I'm Navin Ayer, a Full-Stack Developer based in [Location].</p>
+<div class="row align-items-center animate-up">
+    <div class="col-lg-6 mb-5 mb-lg-0">
+        <h1 class="hero-title mb-4" style="font-size: 3.5rem;">Built for<br>Expression.</h1>
+        <p class="lead text-secondary mb-4">I'm Navin Ayer, a passionate developer based in [Location]. I turn complex
+            problems into elegant solutions.</p>
 
-        <p>I have experience in building web applications using Python, Flask, HTML, CSS, and JavaScript. I enjoy
-            working on both the backend logic and the frontend user experience.</p>
+        <p class="text-secondary">With a strong foundation in computer science and a keen eye for design, I specialize
+            in building full-stack applications that are both robust and beautiful. I enjoy working with Python, Flask,
+            and modern JavaScript frameworks.</p>
 
-        <h3 class="mt-5">Skills</h3>
-        <div class="row mt-3">
-            <div class="col-md-6">
-                <h5>Backend</h5>
-                <ul>
-                    <li>Python</li>
-                    <li>Flask</li>
-                    <li>SQLAlchemy</li>
-                    <li>REST APIs</li>
-                </ul>
-            </div>
-            <div class="col-md-6">
-                <h5>Frontend</h5>
-                <ul>
-                    <li>HTML5 & CSS3</li>
-                    <li>JavaScript</li>
-                    <li>Bootstrap 5</li>
-                    <li>Jinja2</li>
-                </ul>
+        <div class="mt-5">
+            <h4 class="mb-3 text-white">Skills & Expertise</h4>
+            <div class="row g-3">
+                <div class="col-6">
+                    <div class="p-3 border border-secondary rounded-3 bg-dark bg-opacity-10">
+                        <i class="fas fa-server text-primary mb-2 fs-4"></i>
+                        <h6 class="mb-1 text-white">Backend</h6>
+                        <small class="text-secondary">Python, Flask, SQL</small>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="p-3 border border-secondary rounded-3 bg-dark bg-opacity-10">
+                        <i class="fas fa-layer-group text-success mb-2 fs-4"></i>
+                        <h6 class="mb-1 text-white">Frontend</h6>
+                        <small class="text-secondary">JS, Bootstrap, Jinja2</small>
+                    </div>
+                </div>
             </div>
         </div>
 
-        <h3 class="mt-5">Experience</h3>
-        <!-- Add experience details here -->
-        <p>Coming soon...</p>
+        <div class="mt-5">
+            <a href="{{ url_for('main.contact') }}" class="btn btn-primary">Let's Connect</a>
+        </div>
+    </div>
+    <div class="col-lg-5 offset-lg-1">
+        <div class="position-relative">
+            <div class="gradient-circle"
+                style="background: radial-gradient(circle, rgba(99,102,241,0.3) 0%, rgba(0,0,0,0) 70%); width: 100%; height: 100%; position: absolute; top: 0; left: 0; filter: blur(40px);">
+            </div>
+            <img src="https://via.placeholder.com/500x700/1e293b/ffffff?text=Portrait" alt="About Me"
+                class="img-fluid rounded-4 shadow-lg position-relative z-1 border border-secondary">
 
-        <div class="text-center mt-5">
-            <a href="{{ url_for('main.contact') }}" class="btn btn-primary">Get In Touch</a>
+            <!-- Floating stat card -->
+            <div class="position-absolute bottom-0 start-0 translate-middle-y bg-dark border border-secondary p-3 rounded-3 shadow-lg z-2 mb-n4 ms-n4 d-none d-md-block"
+                style="backdrop-filter: blur(10px);">
+                <div class="d-flex align-items-center">
+                    <h2 class="display-6 fw-bold text-primary mb-0 me-3">2+</h2>
+                    <div class="small lh-sm text-secondary">Years of<br>Experience</div>
+                </div>
+            </div>
         </div>
     </div>
 </div>

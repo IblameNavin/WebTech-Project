@@ -1,32 +1,147 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="p-5 mb-4 bg-light rounded-3 hero-section text-center text-white">
-    <div class="container-fluid py-5">
-        <h1 class="display-5 fw-bold">Hi, I'm Navin Ayer</h1>
-        <p class="col-md-8 fs-4 mx-auto">A passionate Full-Stack Web Developer building amazing web experiences.</p>
-        <a class="btn btn-primary btn-lg" href="{{ url_for('main.projects') }}" role="button">View My Work</a>
-        <a class="btn btn-outline-light btn-lg" href="{{ url_for('main.contact') }}" role="button">Contact Me</a>
-    </div>
-</div>
+<section class="hero-section align-items-center">
+    <div class="row w-100">
+        <div class="col-lg-6 mb-5 mb-lg-0">
+            <h1 class="hero-title animate-up">
+                Building Digital<br>Experiences That Matter.
+            </h1>
+            <p class="lead text-secondary mb-4 animate-up delay-100" style="max-width: 500px;">
+                I'm Navin Ayer, a Full-Stack Developer passionate about crafting beautiful, functional, and scalable web
+                applications.
+            </p>
+            <div class="d-flex gap-3 animate-up delay-200">
+                <a href="{{ url_for('main.projects') }}" class="btn btn-primary btn-lg">View Work</a>
+                <a href="{{ url_for('main.contact') }}" class="btn btn-outline-light btn-lg">Contact Me</a>
+            </div>
 
-<div class="row align-items-md-stretch">
-    <div class="col-md-6">
-        <div class="h-100 p-5 text-white bg-dark rounded-3">
-            <h2>About Me</h2>
-            <p>I specialize in Python, Flask, and modern frontend technologies. I love solving complex problems and
-                learning new skills.</p>
-            <button class="btn btn-outline-light" type="button"
-                onclick="location.href='{{ url_for('main.about') }}';">Read More</button>
+            <div class="mt-5 animate-up delay-300">
+                <p class="text-uppercase text-secondary small fw-bold mb-3">Tech Stack</p>
+                <div class="d-flex gap-4 fs-3 text-secondary">
+                    <i class="fab fa-python hover-white transition"></i>
+                    <i class="fab fa-js hover-white transition"></i>
+                    <i class="fab fa-react hover-white transition"></i>
+                    <i class="fas fa-database hover-white transition"></i>
+                    <i class="fab fa-docker hover-white transition"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6 text-center animate-up delay-200">
+            <!-- You can replace this with a real image or keep the gradient/illustration -->
+            <div class="position-relative">
+                <div class="gradient-circle"></div>
+                <!-- Placeholder for a 3D illustration or profile image -->
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+     alt="Portfolio Hero" 
+     class="img-fluid rounded-4 shadow-lg floating-anim" 
+     style="opacity:0.8; mix-blend-mode: lighten;">
+
+            </div>
         </div>
     </div>
-    <div class="col-md-6">
-        <div class="h-100 p-5 bg-light border rounded-3">
-            <h2>Latest Projects</h2>
-            <p>Check out some of my recent work, including web applications, API integrations, and more.</p>
-            <button class="btn btn-outline-secondary" type="button"
-                onclick="location.href='{{ url_for('main.projects') }}';">Browse Projects</button>
+</section>
+
+<section class="py-5">
+    <div class="d-flex justify-content-between align-items-end mb-5">
+        <div>
+            <h2 class="section-title text-start mb-0">Latest Work</h2>
+            <p class="text-secondary mt-2">Selected projects from my portfolio</p>
+        </div>
+        <a href="{{ url_for('main.projects') }}" class="btn btn-link text-decoration-none text-primary">View All <i
+                class="fas fa-arrow-right ms-1"></i></a>
+    </div>
+
+    <!-- Featured Projects Preview (Static for now, could be dynamic) -->
+    <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+            <div class="card project-card h-100">
+                <div class="card-img-top overflow-hidden position-relative">
+                    <img src="https://via.placeholder.com/400x300/10b981/ffffff?text=E-Commerce" alt="Project 1"
+                        class="w-100">
+                    <div class="position-absolute top-0 end-0 m-3">
+                        <span class="badge bg-dark">Featured</span>
+                    </div>
+                </div>
+                <div class="card-body p-4">
+                    <h5 class="card-title">E-Commerce Platform</h5>
+                    <p class="card-text text-secondary small mb-3">A full-featured shopping platform built with Flask
+                        and React.</p>
+                    <div class="mb-3">
+                        <span class="badge-tech">Python</span>
+                        <span class="badge-tech">React</span>
+                    </div>
+                    <a href="#" class="stretched-link"></a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <div class="card project-card h-100">
+                <div class="card-img-top overflow-hidden">
+                    <img src="https://via.placeholder.com/400x300/8b5cf6/ffffff?text=Task+App" alt="Project 2"
+                        class="w-100">
+                </div>
+                <div class="card-body p-4">
+                    <h5 class="card-title">Task Management App</h5>
+                    <p class="card-text text-secondary small mb-3">Productivity tool for teams with real-time updates.
+                    </p>
+                    <div class="mb-3">
+                        <span class="badge-tech">Vue.js</span>
+                        <span class="badge-tech">Firebase</span>
+                    </div>
+                    <a href="#" class="stretched-link"></a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <div class="card project-card h-100">
+                <div class="card-img-top overflow-hidden">
+                    <img src="https://via.placeholder.com/400x300/ec4899/ffffff?text=Analytics" alt="Project 3"
+                        class="w-100">
+                </div>
+                <div class="card-body p-4">
+                    <h5 class="card-title">Data Analytics Dashboard</h5>
+                    <p class="card-text text-secondary small mb-3">Visualizing complex datasets for business
+                        intelligence.</p>
+                    <div class="mb-3">
+                        <span class="badge-tech">D3.js</span>
+                        <span class="badge-tech">FastAPI</span>
+                    </div>
+                    <a href="#" class="stretched-link"></a>
+                </div>
+            </div>
         </div>
     </div>
-</div>
+</section>
+
+<style>
+    /* Additional inline styles for index specific elements */
+    .hover-white:hover {
+        color: #fff;
+        cursor: pointer;
+        transform: translateY(-3px);
+    }
+
+    .transition {
+        transition: all 0.3s ease;
+    }
+
+    .floating-anim {
+        animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0% {
+            transform: translateY(0px);
+        }
+
+        50% {
+            transform: translateY(-20px);
+        }
+
+        100% {
+            transform: translateY(0px);
+        }
+    }
+</style>
 {% endblock %}

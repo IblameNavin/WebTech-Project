@@ -1,32 +1,53 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="row justify-content-center">
-    <div class="col-md-6">
-        <h1 class="mb-4 text-center">Admin Login</h1>
-        <div class="card shadow-sm">
-            <div class="card-body">
+<div class="row justify-content-center align-items-center" style="min-height: 60vh;">
+    <div class="col-md-5 col-lg-4 animate-up">
+        <div class="text-center mb-4">
+            <i class="fas fa-user-shield fa-3x text-primary mb-3"></i>
+            <h2 class="fw-bold">Admin Access</h2>
+        </div>
+        <div class="card shadow-lg border-secondary">
+            <div class="card-body p-4">
                 <form method="POST">
                     {{ form.hidden_tag() }}
                     <div class="mb-3">
-                        {{ form.username.label(class="form-label") }}
-                        {{ form.username(class="form-control") }}
+                        {{ form.username.label(class="form-label text-secondary small text-uppercase fw-bold") }}
+                        <div class="input-group">
+                            <span class="input-group-text bg-dark border-secondary text-secondary"><i
+                                    class="fas fa-user"></i></span>
+                            {{ form.username(class="form-control", placeholder="Username") }}
+                        </div>
                         {% for error in form.username.errors %}
-                        <div class="text-danger">{{ error }}</div>
+                        <div class="text-danger mt-1 small">{{ error }}</div>
                         {% endfor %}
                     </div>
-                    <div class="mb-3">
-                        {{ form.password.label(class="form-label") }}
-                        {{ form.password(class="form-control") }}
+                    <div class="mb-4">
+                        {{ form.password.label(class="form-label text-secondary small text-uppercase fw-bold") }}
+                        <div class="input-group">
+                            <span class="input-group-text bg-dark border-secondary text-secondary"><i
+                                    class="fas fa-lock"></i></span>
+                            {{ form.password(class="form-control", placeholder="Password") }}
+                        </div>
                         {% for error in form.password.errors %}
-                        <div class="text-danger">{{ error }}</div>
+                        <div class="text-danger mt-1 small">{{ error }}</div>
                         {% endfor %}
                     </div>
+
+                    <div class="mb-3 form-check">
+                        {{ form.remember_me(class="form-check-input") }}
+                        {{ form.remember_me.label(class="form-check-label text-secondary") }}
+                    </div>
+
                     <div class="d-grid">
                         {{ form.submit(class="btn btn-primary") }}
                     </div>
                 </form>
             </div>
+        </div>
+        <div class="text-center mt-3">
+            <a href="{{ url_for('main.index') }}" class="text-secondary small text-decoration-none">&larr; Back to
+                Home</a>
         </div>
     </div>
 </div>
